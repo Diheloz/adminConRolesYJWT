@@ -2,7 +2,7 @@
     * Cuando se trabaja con "modulos", import o export deben ir antes que cualquier codigo, y TODOS los scripts deben ser type="module" en el archivo .html.
     * Primero va el import, despues el export.
 */
-import {initCommonsDOM, containerBtnGraphic, canva,usersEdit, directory, master, usersTable, tableTitle, formUsuario, BtnMostrarProfesores, BtnMostrarUsuarios, containerBtnMostrarReporte, containerBtnCrearUser, containerBtnCrear, formCreate, formProfesor, formUser, token} from "./commons.js";
+import {initCommonsDOM, containerBtnGraphic, canva,usersEdit, directory, master, usersTable, tableTitle, formUsuario, BtnMostrarProfesores, BtnMostrarUsuarios, containerBtnMostrarReporte, containerBtnCrearUser, containerBtnCrear, formCreate, formProfesor, formCurso,  formUser, token} from "./commons.js";
 
 //Si el token no existe(usuario no logueado), se bloquea el ingreso al dashboard
 if(!token){
@@ -80,6 +80,7 @@ document.addEventListener("DOMContentLoaded",()=>{
                     directory.classList.add("hidden");   
                     formUser.classList.add("hidden");
                     formProfesor.classList.add("hidden");
+                    formCurso.classList.add("hidden");
                     containerBtnCrearUser.classList.add("hidden"); 
                     reportTable.classList.add("hidden");    
                     containerBtnGraphic.classList.add("hidden");                 
@@ -444,6 +445,7 @@ document.addEventListener("DOMContentLoaded",()=>{
                     containerBtnCrearUser.classList.remove("hidden");
                     formUser.classList.add("hidden");
                     formProfesor.classList.add("hidden");
+                    formCurso.classList.add("hidden");
                     containerBtnCrear.classList.add("hidden");
                     usersEdit.classList.add("hidden");
                     reportTable.classList.add("hidden");  

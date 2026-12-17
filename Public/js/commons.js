@@ -1,4 +1,4 @@
-export let containerBtnGraphic, canva, usersEdit, directory, usersTable, tableTitle, alertBox, formUsuario, master, reportTable, reportTableButton, BtnMostrarProfesores,  BtnMostrarUsuarios,  containerBtnMostrarReporte, containerBtnCrearUser, containerBtnCrear, formCreate, formProfesor, formUser, token;
+export let containerBtnGraphic, containerAbrirCurso, canva, usersEdit, directory, usersTable, tableTitle, alertBox, formUsuario, formCurso, master, reportTable, reportTableButton, BtnMostrarProfesores,  BtnMostrarUsuarios,  containerBtnMostrarReporte, containerBtnCrearUser, containerBtnCrear, formCreate, formProfesor, formUser, token;
 /**
  * Las variables exportadas mantienen su valor actualizado porque los módulos comparten el mismo 
   binding, y la función exportada solo se encarga de inicializarlas cuando el DOM ya está listo.
@@ -19,10 +19,12 @@ export function initCommonsDOM(){
     usersEdit = document.querySelector(".users-edit");
     containerBtnCrear = document.querySelector(".container-btn-crear");
     containerBtnCrearUser = document.querySelector(".container-btn-crear-user");
+    containerAbrirCurso = document.querySelector(".container-abrir-curso");
     formCreate = document.querySelector(".form-create");
     formUsuario = document.querySelector(".form-usuario");
     formUser = document.querySelector(".form-create-user");
     formProfesor = document.querySelector(".form-create-profesor");
+    formCurso = document.querySelector(".form-create-curso");
     directory = document.querySelector(".directory-table"); 
     usersTable = document.querySelector(".users-table");
     tableTitle = document.querySelector(".table-title");

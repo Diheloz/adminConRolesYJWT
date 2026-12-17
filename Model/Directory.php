@@ -27,6 +27,14 @@ class Directories{
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+    public function getDirectoryCursos(){
+        $pdo = Database::getConnection();
+        $sql = "SELECT id, nombre FROM cursos";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 
     public function delete($id){
         $pdo = Database::getConnection();

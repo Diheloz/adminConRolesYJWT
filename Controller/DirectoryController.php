@@ -130,6 +130,7 @@ class DirectoryController{
             echo json_encode(["success"=>false, "message"=>"No se encontraron usuarios"]);
         }
     }
+
     public function showReportProfesor(){
         $token = validateToken();
         $directory = new Directories();
@@ -140,7 +141,21 @@ class DirectoryController{
             echo json_encode(["success"=>true, "users"=> $users]);
         }else{
             http_response_code(400);
-            echo json_encode(["success"=>false, "message"=>"No se encontraron usuarios"]);
+            echo json_encode(["success"=>false, "message"=>"No se encontraron profesores"]);
+        }
+    }
+
+    public function showReportCursos(){
+        $token = validateToken();
+        $directory = new Directories();
+        $curso = $directory->getDirectoryCursos();
+        
+        if($curso){
+            http_response_code(200);
+            echo json_encode(["success"=>true, "curso"=> $curso]);
+        }else{
+            http_response_code(400);
+            echo json_encode(["success"=>false, "message"=>"No se encontraron cursos"]);
         }
     }
 

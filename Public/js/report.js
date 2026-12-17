@@ -3,7 +3,7 @@
     * Primero va el import, despues el export.
     * Lo variables importadas son referencias vivas, no copias
 */
-import {token, directory, usersTable, usersEdit, tableTitle, containerBtnCrear, containerBtnCrearUser, formCreate, formUser, formProfesor, BtnMostrarProfesores, BtnMostrarUsuarios, containerBtnMostrarReporte} from "./commons.js";
+import {token, directory, usersTable, usersEdit, tableTitle, containerBtnCrear, containerBtnCrearUser, formCreate, formUser, formProfesor, formCurso, BtnMostrarProfesores, BtnMostrarUsuarios, containerBtnMostrarReporte} from "./commons.js";
 import {initCommonsDOM, containerBtnGraphic, canva} from "./commons.js";
 
 //Si el token no existe(usuario no logueado), se bloquea el ingreso al dashboard
@@ -39,6 +39,7 @@ document.addEventListener("DOMContentLoaded", ()=>{
         formCreate.classList.add("hidden");
         formUser.classList.add("hidden");
         formProfesor.classList.add("hidden");     
+        formCurso.classList.add("hidden");     
         reportTable.classList.add("hidden");   
     //     if (e.target.closest(".report")) {
     //         if (reportTable.classList.contains("hidden")) {
@@ -170,6 +171,7 @@ document.addEventListener("DOMContentLoaded", ()=>{
                 formCreate.classList.add("hidden");
                 formUser.classList.add("hidden");
                 formProfesor.classList.add("hidden");
+                formCurso.classList.add("hidden");
                 //containerBtnGraphic.classList.remove("hidden");
             
             }else{
@@ -231,6 +233,7 @@ document.addEventListener("DOMContentLoaded", ()=>{
                 formCreate.classList.add("hidden");
                 formUser.classList.add("hidden");
                 formProfesor.classList.add("hidden");
+                formCurso.classList.add("hidden");
                 //containerBtnGraphic.classList.remove("hidden");
             
             }else{

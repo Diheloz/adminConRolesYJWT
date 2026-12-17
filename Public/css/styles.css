@@ -277,7 +277,11 @@ a {
 }
 
 /* ── Tables ────────────────────────────────────────── */
-
+.container-alumnos{
+  display: flex;
+  flex-direction: column;
+  
+}
 .users-table,
 .users-edit,
 .directory-table,
@@ -434,6 +438,8 @@ a {
 .form-create,
 .form-create-user,
 .form-create-profesor,
+.form-create-curso,
+.container-abrir-curso,
 .form-edit-user {
   text-align: center;
 }
@@ -441,6 +447,8 @@ a {
 .form-usuario,
 .form-user,
 .form-profesor,
+.form-abrir-curso,
+.form-curso,
 .form-user-edit {
   display: flex;
   flex-direction: column;
@@ -456,6 +464,8 @@ a {
 }
 
 .form-profesor input,
+.form-abrir-curso input,
+.form-curso input,
 .form-usuario input,
 .form-user input,
 .form-user-edit input,
@@ -476,6 +486,7 @@ a {
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 .form-profesor input::placeholder,
+.form-curso input::placeholder,
 .form-usuario input::placeholder,
 .form-user input::placeholder,
 .form-user-edit input::placeholder {
@@ -483,6 +494,8 @@ a {
 }
 
 .form-profesor input:focus,
+.form-abrir-curso input:focus,
+.form-curso input:focus,
 .form-usuario input:focus,
 .form-user input:focus,
 .form-user-edit input:focus {
@@ -492,6 +505,8 @@ a {
 
 .form-usuario input[type="submit"],
 .form-profesor input[type="submit"],
+.form-abrir-curso input[type="submit"],
+.form-curso input[type="submit"],
 .form-user input[type="submit"],
 .form-user-edit input[type="submit"] {
   margin-top: 8px;
@@ -508,6 +523,8 @@ a {
 
 .form-usuario input[type="submit"]:hover,
 .form-profesor input[type="submit"]:hover,
+.form-abrir-curso input[type="submit"]:hover,
+.form-curso input[type="submit"]:hover,
 .form-user input[type="submit"]:hover,
 .form-user-edit input[type="submit"]:hover {
   background: var(--accent-hover);
@@ -515,12 +532,16 @@ a {
 
 .form-usuario input[type="submit"]:active,
 .form-profesor input[type="submit"]:active,
+.form-abrir-curso input[type="submit"]:active,
+.form-curso input[type="submit"]:active,
 .form-user input[type="submit"]:active,
 .form-user-edit input[type="submit"]:active {
   transform: scale(.97);
 }
 
 .form-profesor h3,
+.form-abrir-curso h3,
+.form-curso h3,
 .form-usuario h3,
 .form-user h3,
 .form-user-edit h3 {

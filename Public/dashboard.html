@@ -23,6 +23,7 @@
                     <div class="submenu-master">
                         <a href="#" class="crear-profesor">Crear Profesor</a>
                         <a href="#" class="crear-curso">Crear Curso</a>                        
+                        <a href="#" class="abrir-curso">Abrir Curso</a>                        
                     </div>
 
                 </div>
@@ -134,6 +135,32 @@
             <input type="submit" value="Crear Profesor">
         </form>
     </div>   
+
+    <div class="hidden form-create-curso">
+        <h3 id="title-form-curso">Crear curso</h3>
+        <form action="" class="form-curso">
+            <label>Curso</label>
+            <input type="text" name="nombre" id="nameCurso" required> 
+            <input type="submit" value="Crear Curso">          
+        </form>
+    </div>   
+
+    <div class="hidden container-abrir-curso">
+        <form action="" class="form-abrir-curso">            
+            <label for="select-profesor">Seleccionar Profesor:</label>       
+            <select name="" id="select-profesor">
+                <option value="">Seleccionar profesor</option>
+            </select>     
+            <label for="select-curso">Seleccionar Curso:</label>       
+            <select name="" id="select-curso">
+                <option value="">Seleccionar curso</option>
+            </select>            
+            <p>Seleccionar alumno:</p>
+            <div class="container-alumnos">
+            </div>    
+            <input type="submit" value="Abrir Curso"> 
+        </form>
+    </div>
     
     <table id="report-table" class="hidden report-table">
         <thead>

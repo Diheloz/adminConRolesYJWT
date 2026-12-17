@@ -36,6 +36,9 @@ switch ($path) {
     case 'report/profesores':
         require __DIR__ . "/reportProfesores.php";
         break;   
+    case 'report/cursos':
+        require __DIR__ . "/reportCursos.php";
+        break;   
     case 'update/directory':
         require __DIR__ . "/updateDirectory.php";
         break;   
@@ -44,6 +47,9 @@ switch ($path) {
         break;   
     case 'create/profesor':
         require __DIR__ . "/createProfesor.php";
+        break;   
+    case 'create/curso':
+        require __DIR__ . "/createCurso.php";
         break;   
     case 'update/usuario':
         require __DIR__ . "/updateUsuario.php";

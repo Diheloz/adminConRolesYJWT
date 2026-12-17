@@ -2,6 +2,7 @@
 
 require_once __DIR__ . "/../Model/User.php";
 require_once __DIR__ . "/../Model/Profesor.php";
+require_once __DIR__ . "/../Model/Curso.php";
 require __DIR__ . "/../middlewares/auth.php";
 
 class UserController {
@@ -152,6 +153,7 @@ class UserController {
             echo json_encode(["message" => "Error al crear el usuario", "success" => false]);
         }
     }
+
     public function createProfesor(){
         //$data = json_decode(file_get_contents("php://input"), true);
 
@@ -190,6 +192,40 @@ class UserController {
         }else{
             http_response_code(500);
             echo json_encode(["message" => "Error al crear el profesor", "success" => false]);
+        }
+    }
+
+    public function createCurso(){
+        //$data = json_decode(file_get_contents("php://input"), true);
+
+        //Se llama al middleware, que valida el token enviado desde la peticion fetch
+        $usuario = validateToken();
+
+        //Evita actualizar el usuario de la aplicacion si el usuario logueado no tiene perfil "admin"
+        if($usuario["tipo"] !== "admin"){
+            http_response_code(403);
+            echo json_encode(["success"=>false,"message"=>"El usuario no posee los permisos suficientes"]);
+            exit;
+        }
+
+        if(empty($_POST["nombre"])){
+            http_response_code(400);
+            echo json_encode(["message" => "Faltan parametros", "success" => false]);
+            return;
+        }else{
+            $nombre = htmlspecialchars(trim($_POST["nombre"]), ENT_QUOTES, 'UTF-8');          
+
+            $user = new Curso();
+
+            $user->nombre = $nombre;       
+            $result = $user->create();
+        }
+        if($result){
+            http_response_code(200);
+            echo json_encode(["message" => "Curso creado exitosamente", "success" => true]);
+        }else{
+            http_response_code(500);
+            echo json_encode(["message" => "Error al crear el curso", "success" => false]);
         }
     }
 }
