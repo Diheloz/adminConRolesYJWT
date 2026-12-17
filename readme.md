@@ -33,9 +33,9 @@ Aplicación web fullstack que permite la gestión de usuarios y directorio telef
 
 ![Dashboard](/Public/assets/dashboard.png)
 
-### Roles
+### Listado
 
-![Roles](/Public/assets/roles.png)
+![Roles](/Public/assets/listado.png)
 
 ### Reportes
 
