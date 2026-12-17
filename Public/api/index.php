@@ -11,7 +11,7 @@ switch ($path) {
         break;
     case 'users':
         require __DIR__ . "/users.php";
-        break;
+        break;    
     case 'directory':
         require __DIR__ . "/directory.php";
         break;
@@ -30,11 +30,23 @@ switch ($path) {
     case 'create/directory':
         require __DIR__ . "/createDirectory.php";
         break;   
-    case 'report':
-        require __DIR__ . "/report.php";
+    case 'report/users':
+        require __DIR__ . "/reportUsers.php";
+        break;   
+    case 'report/profesores':
+        require __DIR__ . "/reportProfesores.php";
         break;   
     case 'update/directory':
         require __DIR__ . "/updateDirectory.php";
+        break;   
+    case 'create/usuario':
+        require __DIR__ . "/createUsuario.php";
+        break;   
+    case 'create/profesor':
+        require __DIR__ . "/createProfesor.php";
+        break;   
+    case 'update/usuario':
+        require __DIR__ . "/updateUsuario.php";
         break;   
 
     default:

@@ -9,6 +9,14 @@
     <form id="loginForm">
         <input type="email" name="email" placeholder="Email">
         <input type="password" name="password" placeholder="Password">
+        <label for="user-select-login">Tipo de usuario:</label>
+        <select name="tipo-usuario" id="rol" class="select-login">
+            <option value="">Elegir tipo de usuario</option>
+            <option value="admin">Administrador</option>
+            <option value="user">Empleado</option>
+            <option value="profesor">Profesor</option>
+            <option value="estudiante">Estudiante</option>
+        </select>
         <button type="submit">Login</button>
     </form>
     <div class="alert"></div>

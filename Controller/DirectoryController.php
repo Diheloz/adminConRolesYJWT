@@ -18,7 +18,7 @@ class DirectoryController{
         } 
 
         $directory = new Directories();
-        $data = $directory->getDirectory();
+        $data = $directory->getDirectoryUsers();
 
         if($data){
             http_response_code(200);
@@ -117,10 +117,23 @@ class DirectoryController{
         }
     }
 
-    public function showReport(){
+    public function showReportUser(){
         $token = validateToken();
         $directory = new Directories();
-        $users = $directory->getDirectory();
+        $users = $directory->getDirectoryUsers();
+        
+        if($users){
+            http_response_code(200);
+            echo json_encode(["success"=>true, "users"=> $users]);
+        }else{
+            http_response_code(400);
+            echo json_encode(["success"=>false, "message"=>"No se encontraron usuarios"]);
+        }
+    }
+    public function showReportProfesor(){
+        $token = validateToken();
+        $directory = new Directories();
+        $users = $directory->getDirectoryProfesores();
         
         if($users){
             http_response_code(200);

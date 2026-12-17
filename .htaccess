@@ -1,0 +1,20 @@
+RewriteEngine On
+
+# Bloquear acceso directo a config.php y carpetas internas
+<Files "config.php">
+    Require all denied
+</Files>
+RedirectMatch 403 ^/(Controller|Model|Config|middlewares|vendor)/.*$
+
+
+# 1. Permite recibir el token JWT en las cabeceras
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+# 2. Todas las peticiones a /api/... pasan directo por tu enrutador Public/api/index.php
+RewriteRule ^api/(.*)$ /Public/api/index.php [QSA,L]
+
+# 3. Todo lo demás (index.html, dashboard.html, css, js) se carga desde Public
+RewriteCond %{REQUEST_URI} !^/Public/
+RewriteRule ^(.*)$ /Public/$1 [L]
+

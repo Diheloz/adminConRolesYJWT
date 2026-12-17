@@ -11,9 +11,17 @@ class Directories{
     public $tipo;
     public $password;
 
-    public function getDirectory(){
+    public function getDirectoryUsers(){
         $pdo = Database::getConnection();
         $sql = "SELECT id, nombre, apellido, email, tipo FROM " .$this->table;
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+    public function getDirectoryProfesores(){
+        $pdo = Database::getConnection();
+        $sql = "SELECT id, nombre, apellido, email FROM profesores";
         $stmt = $pdo->prepare($sql);
         $stmt->execute();
 

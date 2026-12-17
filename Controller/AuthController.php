@@ -12,22 +12,34 @@ class AuthController{
 
         $data = json_decode(file_get_contents("php://input"),true);          
         
-        if(!isset($data['email']) || !isset($data['password'])){
+        if(!isset($data['email']) || !isset($data['password']) || !isset($data['rol'])){
             http_response_code(400);
             echo json_encode(["error" => "Faltan parametros"]);
             return;
         }
 
+        //Arreglo con roles de usuario permitidos
+        $rolesPermitidos = ["admin", "user", "profesor", "estudiante"];
+
+        //Sanitizacion de data recibida
         $data['email'] = filter_var($data['email'], FILTER_SANITIZE_EMAIL);                 
         htmlspecialchars($data['password'], ENT_QUOTES, 'UTF-8');
+        $rolSeleccionado = trim($data["rol"]);
 
-        $user = new User();
+        //Comparar la data recibida con los roles validos
+        if (!in_array($rolSeleccionado, $rolesPermitidos)) {
+            http_response_code(400);
+            echo json_encode(["error" => "El rol seleccionado no existe"]);
+            return;
+        }
+
+        $user = new User();        
         $user = $user->getByEmail($data['email']); 
         
-        //Verificar si el usuario existe y la contraseña es correcta
-        if(!$user || !password_verify($data['password'], $user['password'])){
+        //Verificar si el usuario existe, la contraseña es correcta y el rol es valido de acuerdo a lo seleccionado en el formulario de logueo
+        if(!$user || !password_verify($data['password'], $user['password']) || $user['tipo'] !== $rolSeleccionado){
             http_response_code(401);
-            echo json_encode(["message" => "Credenciales invalidas", "success"=>false]);
+            echo json_encode(["message" => "Credenciales o perfil invalido", "success"=>false]);
             return;
         }else{
             //Recolectar la informacion del usuario despues de loguearse para insertarla en el token
@@ -37,7 +49,7 @@ class AuthController{
                 "apellido" =>$user["apellido"],
                 "email" =>$user["email"],
                 "tipo" =>$user["tipo"],
-                "exp" => time() + 3600
+                "exp" => time() + JWT_EXP
             ];
             /*Se genera un token unico para el usuario logueado y se envia a la peticion http
                 1.Convierte el payload a JSON

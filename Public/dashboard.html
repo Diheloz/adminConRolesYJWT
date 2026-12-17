@@ -15,9 +15,17 @@
             <button class="btn-desplegar">Desplegar opciones</button>
             <nav>
                 <a class="home"  href="/dashboard.html">Inicio</a>
-                <a class="admin" href="#">Administracion</a>
-                <a class="directory" href="#">Directorio</a>
+                <a class="admin" href="#">Estudiantes</a>
+                <a class="directory" href="#">Usuarios</a>
                 <a class="report" href="#">Reportes</a>
+                <div class="dropdown-master">
+                    <a class="master" href="#">Admin</a>
+                    <div class="submenu-master">
+                        <a href="#" class="crear-profesor">Crear Profesor</a>
+                        <a href="#" class="crear-curso">Crear Curso</a>                        
+                    </div>
+
+                </div>
             </nav>
         </div>
         <div class="container-btnlogout">
@@ -61,9 +69,9 @@
             <input type="text" name="curso" id="curso" required>
 
             <label>Nota</label>
-            <input type="number" name="nota" min="0" max="10" id="nota" step="0.1" required>
+            <input type="number" name="nota" id="nota" min="0" max="10" id="nota" step="0.1" required>
 
-            <input type="submit" value="Crear Estudiante">
+            <input type="submit" value="Crear Estudiante" class="btn-actualizar" id="btn-envioForm">
         </form>
     </div>
 
@@ -78,7 +86,7 @@
             </tr>
         </thead>
         <tbody id="directory" class="directory-info"></tbody>
-    </table>
+    </table>    
     <div class="hidden container-btn-crear-user">
         <button class="btn-crear-user">Crear Usuario</button>
     </div>
@@ -107,6 +115,24 @@
             </select>
             <input type="submit" value="Crear Usuario" class="btn-update">
         </form>
+    </div>
+
+    <div class="hidden form-create-profesor">
+        <h3 id="title-form-profesor">Crear profesor</h3>
+        <form action="" class="form-profesor">
+            <label>Nombre</label>
+            <input type="text" name="nombre" id="nameProfesor" required>
+
+            <label>Apellido</label>
+            <input type="text" name="apellido" id="apellidoProfesor" required>
+
+            <label>Email</label>
+            <input type="email" name="email" id="emailProfesor" required>
+
+            <label>Password</label>
+            <input type="password" name="password" id="passwordProfesor" required>            
+            <input type="submit" value="Crear Profesor">
+        </form>
     </div>   
     
     <table id="report-table" class="hidden report-table">
@@ -115,13 +141,17 @@
                 <th>Nombre</th>
                 <th>Apellido</th>
                 <th>Email</th>
-                <th>Tipo usuario</th>                
+                <th class="tipo">Tipo usuario</th>                
             </tr>
         </thead>
         <tbody id="report" class="report-info"></tbody>
     </table>
     <div class="container-btn-graphic hidden">
         <button class="btn-graphic">Ver grafico</button>
+    </div>
+     <div class="hidden container-btn-mostrar-reporte">
+        <button class="btn-mostrar-profesores">Ver listado de profesores</button>
+        <button class="btn-mostrar-usuarios">Ver listado de usuarios</button>
     </div>
     <div class="canva hidden">
         <canvas id="usersChart"></canvas>
@@ -134,6 +164,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script><!--Libreria chart.js-->
     <script  src="/js/dashboard.js" type="module"></script>
     <script src="/js/report.js" type="module"></script>
+    <script src="/js/master.js" type="module"></script>
     <script src="/js/commons.js" type="module"></script>
     
 </body>

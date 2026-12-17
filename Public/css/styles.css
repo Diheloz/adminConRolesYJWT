@@ -145,6 +145,35 @@ body {
   box-shadow: var(--shadow-sm);
 }
 
+.container-btn-mostrar-reporte{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap:4px;
+  margin: 10px;
+}
+
+.dropdown-master{
+  position: relative;
+  display: inline-block;
+}
+
+.submenu-master{ 
+  position: absolute;
+  display: none;
+  top:100%;
+  left:0;
+  background-color: var(--surface);  
+  min-width: 140px;
+  flex-direction:column;
+  z-index: 1000; 
+}
+
+.dropdown-master:hover .submenu-master{
+  display: block;
+}
+
 /* ── Welcome ───────────────────────────────────────── */
 
 .bienvenido {
@@ -360,6 +389,7 @@ a {
 
 .container-btn-crear,
 .container-btn-crear-user,
+.container-btn-mostrar-profesores,
 .container-btn-graphic {
   text-align: center;
   margin: 20px;
@@ -367,6 +397,8 @@ a {
 
 .btn-crear,
 .btn-crear-user,
+.btn-mostrar-profesores,
+.btn-mostrar-usuarios,
 .btn-graphic {
   padding: 10px 24px;
   font-family: inherit;
@@ -383,12 +415,16 @@ a {
 
 .btn-crear:hover,
 .btn-crear-user:hover,
+.btn-mostrar-profesores:hover,
+.btn-mostrar-usuarios:hover,
 .btn-graphic:hover {
   background: var(--accent-hover);
 }
 
 .btn-crear:active,
 .btn-crear-user:active,
+.btn-mostrar-profesores:active,
+.btn-mostrar-usuarios:active,
 .btn-graphic:active {
   transform: scale(.97);
 }
@@ -397,12 +433,14 @@ a {
 
 .form-create,
 .form-create-user,
+.form-create-profesor,
 .form-edit-user {
   text-align: center;
 }
 
 .form-usuario,
 .form-user,
+.form-profesor,
 .form-user-edit {
   display: flex;
   flex-direction: column;
@@ -417,11 +455,13 @@ a {
   border: 1px solid var(--border);
 }
 
+.form-profesor input,
 .form-usuario input,
 .form-user input,
 .form-user-edit input,
 .form-usuario select,
 .form-user select,
+#loginForm select,
 .form-user-edit select {
   width: 100%;
   margin-bottom: 14px;
@@ -435,13 +475,14 @@ a {
   outline: none;
   transition: border-color var(--transition), box-shadow var(--transition);
 }
-
+.form-profesor input::placeholder,
 .form-usuario input::placeholder,
 .form-user input::placeholder,
 .form-user-edit input::placeholder {
   color: var(--text-muted);
 }
 
+.form-profesor input:focus,
 .form-usuario input:focus,
 .form-user input:focus,
 .form-user-edit input:focus {
@@ -450,6 +491,7 @@ a {
 }
 
 .form-usuario input[type="submit"],
+.form-profesor input[type="submit"],
 .form-user input[type="submit"],
 .form-user-edit input[type="submit"] {
   margin-top: 8px;
@@ -465,17 +507,20 @@ a {
 }
 
 .form-usuario input[type="submit"]:hover,
+.form-profesor input[type="submit"]:hover,
 .form-user input[type="submit"]:hover,
 .form-user-edit input[type="submit"]:hover {
   background: var(--accent-hover);
 }
 
 .form-usuario input[type="submit"]:active,
+.form-profesor input[type="submit"]:active,
 .form-user input[type="submit"]:active,
 .form-user-edit input[type="submit"]:active {
   transform: scale(.97);
 }
 
+.form-profesor h3,
 .form-usuario h3,
 .form-user h3,
 .form-user-edit h3 {
@@ -537,13 +582,18 @@ a {
   .modulos nav {
     flex-direction: column;
     position: relative;
-    display: none;
+    /* display: none; */
+    overflow: hidden;
+    max-height: 0; /* Oculto */
+    opacity: 0;
     gap: 2px;
     padding: 8px 0;
+    transition: max-height 2s ease, opacity 0.6s ease;
   }
 
   .modulos nav.nav-visible {
-    display: flex;
+    max-height: 500px; /* Un valor mayor al alto real de tu menú */
+    opacity: 1;
   }
 
   .modulos nav a {
