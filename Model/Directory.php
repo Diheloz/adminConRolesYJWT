@@ -13,7 +13,7 @@ class Directories{
 
     public function getDirectoryUsers(){
         $pdo = Database::getConnection();
-        $sql = "SELECT id, nombre, apellido, email, tipo FROM " .$this->table;
+        $sql = "SELECT id, nombre, apellido, email, tipo FROM " .$this->table. " WHERE active = 1";
         $stmt = $pdo->prepare($sql);
         $stmt->execute();
 
@@ -38,8 +38,8 @@ class Directories{
 
     public function delete($id){
         $pdo = Database::getConnection();
-        $stmt = $pdo->prepare("DELETE FROM " .$this->table. " WHERE id = :id");
-        $stmt->bindParam(":id", $id);
+        $stmt = $pdo->prepare("UPDATE " .$this->table. " SET active = 0 WHERE id = :id");
+        $stmt->bindParam(":id", $id, PDO::PARAM_INT);
         return $stmt->execute();
     }
     

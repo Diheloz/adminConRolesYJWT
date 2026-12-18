@@ -15,7 +15,7 @@ class User{
 
     public function getByEmail($email){
         $pdo = Database::getConnection();
-        $stmt = $pdo->prepare("SELECT * FROM " . $this->table . " WHERE email = :email");
+        $stmt = $pdo->prepare("SELECT * FROM " . $this->table . " WHERE email = :email AND active = 1");
         $stmt->bindParam(":email", $email);
         $stmt->execute();
 
@@ -23,7 +23,7 @@ class User{
     }
 
     public function getUser(){
-        $sql = "SELECT id, nombre, curso, nota FROM estudiantes";
+        $sql = "SELECT id, nombre, curso, nota FROM estudiantes WHERE active = 1";
         $pdo = Database::getConnection();
         $stmt = $pdo->prepare($sql);
         $stmt->execute();
@@ -33,8 +33,8 @@ class User{
 
     public function delete($id){
         $pdo = Database::getConnection();
-        $stmt = $pdo->prepare("DELETE FROM estudiantes WHERE id = :id");
-        $stmt->bindParam(":id", $id);
+        $stmt = $pdo->prepare("UPDATE estudiantes SET active = 0 WHERE id = :id");
+        $stmt->bindParam(":id", $id, PDO::PARAM_INT);
         return $stmt->execute();
     }
     
