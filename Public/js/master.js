@@ -183,6 +183,7 @@ document.addEventListener("DOMContentLoaded",()=>{
         const containerAlumnos = document.querySelector(".container-alumnos");  
 
         const [resProfesores, resCursos, resAlumnos] = await Promise.all([
+          
           fetch("/api/report/profesores", {headers: {"Authorization": `Bearer ${token}`}}),
           fetch("/api/report/cursos", {headers: {"Authorization": `Bearer ${token}`}}),
           fetch("/api/users", {headers: {"Authorization": `Bearer ${token}`}})          
@@ -214,18 +215,23 @@ document.addEventListener("DOMContentLoaded",()=>{
             
             containerAlumnos.innerHTML = "";           
             alumnos.forEach(alumno => {
-                const label = document.createElement("label");
-                // label.style.display = "block";
+                const label = document.createElement("label");    
+                const div = document.createElement("div");   
+                div.classList.add("alumno-item");         
                 label.innerHTML = `
                 <input type="checkbox" name="alumnos" value="${alumno.id}">
-                ${alumno.nombre}`;                
-                containerAlumnos.appendChild(label);
+                ${alumno.nombre}`;   
+                div.appendChild(label);             
+                containerAlumnos.appendChild(div);
             });
           }
         }
       }
     } catch (error) {
-      
+      console.error("Error:", error);
+      alertBox.classList.remove("alert-success");
+      alertBox.classList.add("alert-danger");
+      alertBox.textContent = "Error de conexión con el servidor.";
     }
   });
 });

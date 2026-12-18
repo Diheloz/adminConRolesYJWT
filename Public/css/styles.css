@@ -277,11 +277,26 @@ a {
 }
 
 /* ── Tables ────────────────────────────────────────── */
-.container-alumnos{
+.container-alumnos{ 
   display: flex;
-  flex-direction: column;
-  
+  flex-direction: column; 
 }
+
+.alumno-item {
+  display: flex;
+  align-items: center; /* Centra verticalmente el cuadro con el texto */
+  gap: 8px;            /* Espacio entre el checkbox y el nombre */
+  margin-bottom: 6px;  /* Separación entre cada alumno */
+}
+
+/* Evita que reglas generales de formulario los pongan en bloque */
+.alumno-item input[type="checkbox"],
+.alumno-item label {
+  width: auto;
+  display: inline-block;
+  margin: 0;
+}
+
 .users-table,
 .users-edit,
 .directory-table,
@@ -465,6 +480,7 @@ a {
 
 .form-profesor input,
 .form-abrir-curso input,
+.form-abrir-curso select,
 .form-curso input,
 .form-usuario input,
 .form-user input,
